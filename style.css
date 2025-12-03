@@ -1,0 +1,460 @@
+/* --- 全局重置与基础样式 --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-color: #0d0d0d; /* 更深的背景色 */
+    --text-color: #f0f0f0;
+    --neon-blue: #00ffff; /* 核心霓虹色 */
+    --neon-green: #00ff7f; /* 辅助霓虹色 */
+    --gray-dark: #333333;
+    --font-mono: 'Space Mono', monospace; /* 建议使用等宽或科技感字体 */
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-mono), sans-serif;
+    line-height: 1.6;
+    scroll-behavior: smooth; /* 平滑滚动 */
+    overflow-x: hidden;
+}
+
+/* --- 动态粒子背景 (Canvas) --- */
+#particle-bg {
+    /* 保持原来的定位设置 */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    /* 确保背景色是深黑 */
+    background-color: var(--bg-color); 
+}
+
+/* 移除旧的背景网格动画，因为我们将用 JS Canvas 替换它 */
+
+/* --- 技能栈交互样式 (更新) --- */
+.skill-item {
+    /* 保持原样 */
+    background-color: var(--gray-dark);
+    padding: 20px;
+    font-size: 1.2em;
+    border-left: 3px solid var(--neon-blue);
+    transition: background-color 0.3s ease, border-left 0.3s ease, transform 0.2s ease;
+    cursor: pointer; /* 标记为可点击 */
+}
+
+.skill-item:hover {
+    background-color: rgba(0, 255, 255, 0.1);
+    border-left: 3px solid var(--neon-green);
+    color: var(--neon-green);
+    transform: translateY(-5px); /* 悬停抬升效果 */
+    box-shadow: 0 0 15px rgba(0, 255, 127, 0.5);
+}
+
+/* --- 模态弹窗 (笔记查看器) 样式 --- */
+.modal {
+    display: none; /* 默认隐藏 */
+    position: fixed;
+    z-index: 200; /* 高于所有内容 */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.9); /* 半透明暗黑背景 */
+    backdrop-filter: blur(8px); /* 模糊效果 */
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content {
+    background-color: var(--bg-color);
+    margin: 10% auto; /* 居中 */
+    padding: 30px;
+    border: 2px solid var(--neon-blue);
+    width: 80%;
+    max-width: 700px;
+    box-shadow: 0 0 40px rgba(0, 255, 255, 0.7); /* 强烈的霓虹光晕 */
+    position: relative;
+    animation: slideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* 弹出动画 */
+}
+
+.modal-content h3 {
+    color: var(--neon-green);
+    border-bottom: 1px solid rgba(0, 255, 127, 0.5);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.modal-content p {
+    color: var(--text-color);
+    white-space: pre-wrap; /* 保留换行和空格 */
+}
+
+.close-btn {
+    color: var(--neon-blue);
+    position: absolute;
+    top: 10px;
+    right: 25px;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: var(--neon-green);
+    text-shadow: 0 0 10px var(--neon-green);
+}
+
+/* 动画定义 */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* 简单的背景动画 */
+@keyframes background-pulse {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 400px 400px; /* 缓慢移动网格 */
+    }
+}
+
+
+/* --- 导航栏 --- */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 20px 50px;
+    background-color: rgba(13, 13, 13, 0.8); /* 半透明黑 */
+    backdrop-filter: blur(5px); /* 磨砂玻璃效果 */
+    border-bottom: 1px solid var(--gray-dark);
+}
+
+.neon-link {
+    color: var(--neon-blue);
+    text-decoration: none;
+    font-size: 1.1em;
+    margin: 0 15px;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 5px var(--neon-blue); /* 初始霓虹光晕 */
+}
+
+.neon-link:hover {
+    color: var(--neon-green);
+    text-shadow: 0 0 10px var(--neon-green), 0 0 20px rgba(0, 255, 127, 0.5); /* 悬停加强 */
+}
+
+/* --- 通用 Section 样式 --- */
+.content-section {
+    min-height: 100vh;
+    padding: 100px 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.1); /* 微弱分隔线 */
+}
+
+
+/* --- 1. 首页/英雄区 (Hero) --- */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-top: 50px;
+}
+
+/* 霓虹文本 */
+.neon-text {
+    font-size: 4em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: var(--neon-blue);
+    text-shadow:
+        0 0 5px var(--neon-blue),
+        0 0 15px var(--neon-blue),
+        0 0 30px var(--neon-blue);
+}
+
+.subtitle {
+    font-size: 1.5em;
+    color: var(--neon-green);
+    opacity: 0.7;
+    margin-bottom: 40px;
+    animation: blink 1s infinite alternate; /* 下划线光标闪烁效果 */
+}
+
+@keyframes blink {
+    0% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+/* CTA 按钮 */
+.cta-button {
+    background-color: transparent;
+    border: 2px solid var(--neon-green);
+    color: var(--neon-green);
+    padding: 12px 30px;
+    text-decoration: none;
+    font-size: 1.2em;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 255, 127, 0.5);
+}
+
+.cta-button:hover {
+    background-color: var(--neon-green);
+    color: var(--bg-color);
+    box-shadow: 0 0 20px var(--neon-green), 0 0 40px rgba(0, 255, 127, 0.8);
+    transform: scale(1.05);
+}
+
+/* --- Section 标题 --- */
+.section-title {
+    font-size: 3em;
+    margin-bottom: 60px;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    color: var(--text-color);
+}
+
+.neon-glow {
+    color: var(--neon-blue);
+    text-shadow: 0 0 5px var(--neon-blue), 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+/* --- 2. 关于我 (Card 效果) --- */
+.card-container {
+    display: flex;
+    gap: 40px;
+    max-width: 900px;
+}
+
+.info-card {
+    background-color: var(--gray-dark);
+    padding: 30px;
+    border: 1px solid var(--neon-green);
+    box-shadow: 0 0 15px rgba(0, 255, 127, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 30px var(--neon-green);
+}
+
+.info-card h3 {
+    color: var(--neon-green);
+    margin-bottom: 15px;
+}
+
+/* --- 3. 技能栈 (Grid 效果) --- */
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+}
+
+.skill-item {
+    background-color: var(--gray-dark);
+    padding: 20px;
+    font-size: 1.2em;
+    border-left: 3px solid var(--neon-blue);
+    transition: background-color 0.3s ease, border-left 0.3s ease;
+    cursor: default;
+}
+
+.skill-item:hover {
+    background-color: rgba(0, 255, 255, 0.1);
+    border-left: 3px solid var(--neon-green);
+    color: var(--neon-green);
+}
+
+/* --- 4. 作品集 --- */
+.project-card {
+    background-color: var(--gray-dark);
+    padding: 30px;
+    margin-bottom: 20px;
+    width: 80%;
+    max-width: 700px;
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    transition: background-color 0.3s;
+}
+
+.project-card:hover {
+    background-color: rgba(0, 255, 255, 0.05);
+}
+
+.project-card h3 {
+    color: var(--neon-blue);
+    margin-bottom: 10px;
+}
+
+/* --- 5. 联系我 (社交图标) --- */
+.social-links {
+    display: flex;
+    gap: 30px;
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+
+.social-icon {
+    font-size: 2.5em;
+    color: var(--neon-blue);
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-icon:hover {
+    color: var(--neon-green);
+    transform: scale(1.2);
+    text-shadow: 0 0 15px var(--neon-green);
+}
+
+.email-info {
+    color: var(--neon-green);
+    font-size: 1.2em;
+}
+
+/* --- 底部 --- */
+footer {
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid var(--gray-dark);
+    color: var(--gray-dark);
+    font-size: 0.9em;
+}
+
+/* --- 媒体查询 (响应式) --- */
+@media (max-width: 768px) {
+    .header {
+        padding: 15px 20px;
+    }
+    .nav {
+        display: flex;
+        justify-content: space-around;
+    }
+    .neon-link {
+        margin: 0 5px;
+        font-size: 0.9em;
+    }
+    .hero-section {
+        padding: 50px 20px;
+    }
+    .neon-text {
+        font-size: 2.5em;
+    }
+    .card-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .skill-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* --- 翻页卡片容器 --- */
+.project-card-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    width: 90%;
+    max-width: 1200px;
+}
+
+/* 移除旧的 .project-card 样式，让其作为内层卡片的通用样式 */
+.project-card {
+    /* 通用卡片样式：保持背景和边框的暗黑霓虹风格 */
+    background-color: var(--gray-dark);
+    padding: 30px;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden; /* 隐藏卡片翻转时的背面 */
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border: 1px solid rgba(0, 255, 255, 0.3);
+}
+
+.flip-card {
+    /* 定义卡片尺寸和透视效果 */
+    background-color: transparent;
+    width: 350px; /* 卡片宽度 */
+    height: 250px; /* 卡片高度 */
+    perspective: 1000px; /* 3D 效果的关键：给父元素添加透视 */
+    cursor: pointer;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s; /* 翻转动画时间 */
+    transform-style: preserve-3d; /* 保持子元素在 3D 空间内 */
+}
+
+/* 翻转状态：点击后应用的类名 */
+.flip-card.is-flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front {
+    /* 默认正面 */
+    transform: rotateY(0deg);
+}
+
+.flip-card-back {
+    /* 默认背面：旋转 180 度使其处于“隐藏”状态 */
+    transform: rotateY(180deg);
+    background-color: rgba(0, 255, 127, 0.05); /* 背面可以略微使用辅助色 */
+}
+
+/* 翻转提示文本样式 */
+.flip-hint {
+    color: var(--neon-green);
+    font-size: 0.9em;
+    margin-top: 15px;
+    opacity: 0.8;
+}
+
+/* 背面详情文本格式 */
+.detail-text {
+    text-align: left;
+    white-space: pre-wrap;
+    font-size: 0.95em;
+    line-height: 1.8;
+}
+
+.detail-text a {
+    color: var(--neon-blue);
+    text-shadow: 0 0 5px var(--neon-blue);
+}

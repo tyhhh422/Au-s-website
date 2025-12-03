@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【loppy】 - 赛博空间</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div id="particle-bg"></div>
+
+    <header class="header">
+        <nav class="nav">
+            <a href="#hero" class="neon-link">首页</a>
+            <a href="#about" class="neon-link">关于我</a>
+            <a href="#skills" class="neon-link">技能栈</a>
+            <a href="#projects" class="neon-link">作品集</a>
+            <a href="#contact" class="neon-link">联系我</a>
+        </nav>
+    </header>
+
+    <section id="hero" class="hero-section">
+        <h1 class="neon-text type-effect" data-text="HELLO, WORLD. I AM [YOUR NAME]"></h1>
+        <p class="subtitle">>>> A Developer | Designer | Creator _</p>
+        <a href="#contact" class="cta-button">开始连接</a>
+    </section>
+
+    <section id="about" class="content-section">
+        <h2 class="section-title neon-glow">关于我 (ABOUT)</h2>
+        <div class="card-container">
+            <div class="info-card">
+                <h3>💻 技能核心</h3>
+                <p>专注于高性能Web应用开发，热爱探索前端前沿技术。</p>
+            </div>
+            <div class="info-card">
+                <h3>🚀 我的愿景</h3>
+                <p>将抽象想法转化为直观、高效的数字体验。</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="content-section">
+        <h2 class="section-title neon-glow">核心技术 (SKILLS)</h2>
+        <div class="skill-grid">
+            <div class="skill-item">HTML/CSS/JS</div>
+            <div class="skill-item">React/Vue</div>
+            <div class="skill-item">Node.js/Express</div>
+            <div class="skill-item">MongoDB/SQL</div>
+            <div class="skill-item">UI/UX Design</div>
+        </div>
+    </section>
+
+    <section id="projects" class="content-section">
+        <h2 class="section-title neon-glow">项目档案 (PROJECTS)</h2>
+        
+        <div class="project-card-container">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front project-card">
+                        <h3>赛博数据分析平台</h3>
+                        <p>基于React和Three.js构建的沉浸式数据可视化界面。</p>
+                        <p class="flip-hint">点击查看项目详情 [>>>]</p>
+                    </div>
+                    <div class="flip-card-back project-card">
+                        <h3>项目详情：数据平台</h3>
+                        <p class="detail-text">**技术栈：** React Hooks, D3.js, WebGL\n**成果：** 提高了数据处理效率30%。界面采用暗黑风格设计。\n**访问：** <a href="#" class="neon-link">访问 Live Demo</a></p>
+                        <p class="flip-hint">点击返回 [<<<]</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front project-card">
+                        <h3>AI 智能助手核心</h3>
+                        <p>利用 Python 和 Transformer 模型开发的自然语言处理API。</p>
+                        <p class="flip-hint">点击查看项目详情 [>>>]</p>
+                    </div>
+                    <div class="flip-card-back project-card">
+                        <h3>项目详情：AI 助手</h3>
+                        <p class="detail-text">**技术栈：** Python, PyTorch, FastAPI\n**成果：** 响应时间小于50ms。支持多轮对话。\n**访问：** <a href="#" class="neon-link">查看 GitHub</a></p>
+                        <p class="flip-hint">点击返回 [<<<]</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="content-section contact-section">
+        <h2 class="section-title neon-glow">建立连接 (CONTACT)</h2>
+        <div class="social-links">
+            <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+            <a href="#" class="social-icon"><i class="fas fa-envelope"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+        </div>
+        <p class="email-info">Email: your.email@example.com</p>
+    </section>
+    <div id="noteModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalBody"></p>
+    </div>
+    </div>
+    <footer>
+        <p>&copy; 2025 | Powered by Neon Energy</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
